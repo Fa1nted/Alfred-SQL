@@ -1,0 +1,48 @@
+<?xml version="1.0"?>
+<data grt_format="2.0">
+  <value _ptr_="0x1" type="list" content-type="object" content-struct-name="db.mgmt.Connection">
+    <value type="object" struct-name="db.mgmt.Connection" id="A">
+      <link type="object" struct-name="db.mgmt.Driver" key="driver">com.mysql.rdbms.mysql.driver.native</link>
+      <value type="string" key="hostIdentifier">Mysql@127.0.0.1:3307</value>
+      <value type="int" key="isDefault">0</value>
+      <value _ptr_="0x2" type="dict" key="modules"/>
+      <value _ptr_="0x3" type="dict" key="parameterValues">
+        <value type="string" key="hostName">127.0.0.1</value>
+        <value type="int" key="port">3307</value>
+        <value type="string" key="schema">shop</value>
+        <value type="string" key="userName">tester</value>
+        <value type="string" key="sshHost"></value>
+      </value>
+      <value type="string" key="name">Shop &amp; Co direct</value>
+    </value>
+    <value type="object" struct-name="db.mgmt.Connection" id="B">
+      <link type="object" struct-name="db.mgmt.Driver" key="driver">com.mysql.rdbms.mysql.driver.native_sshtun</link>
+      <value type="string" key="hostIdentifier">Mysql@127.0.0.1:3307@bastion.test:2222</value>
+      <value _ptr_="0x4" type="dict" key="parameterValues">
+        <value type="string" key="hostName">127.0.0.1</value>
+        <value type="int" key="port">3307</value>
+        <value type="string" key="schema">shop</value>
+        <value type="string" key="userName">tester</value>
+        <value type="string" key="sshHost">bastion.test:2222</value>
+        <value type="string" key="sshUserName">clay</value>
+        <value type="string" key="sshKeyFile">~/.ssh/id_test</value>
+      </value>
+      <value type="string" key="name">Shop via SSH</value>
+    </value>
+    <value type="object" struct-name="db.mgmt.Connection" id="C">
+      <link type="object" struct-name="db.mgmt.Driver" key="driver">com.mysql.rdbms.mysql.driver.native_socket</link>
+      <value type="string" key="hostIdentifier">Mysql@localhost</value>
+      <value _ptr_="0x5" type="dict" key="parameterValues"><value type="string" key="userName">tester</value><value type="string" key="socket">/tmp/mdb.sock</value><value type="string" key="schema">shop</value></value>
+      <value type="string" key="name">Local socket</value>
+    </value>
+    <value type="object" struct-name="db.mgmt.Connection" id="D">
+      <link type="object" struct-name="db.mgmt.Driver" key="driver">com.mysql.rdbms.mysql.driver.native_sshtun</link>
+      <value type="string" key="hostIdentifier">Mysql@127.0.0.1:3307@fail.test:22</value>
+      <value _ptr_="0x6" type="dict" key="parameterValues">
+        <value type="string" key="hostName">127.0.0.1</value><value type="int" key="port">3307</value>
+        <value type="string" key="userName">tester</value><value type="string" key="sshHost">fail.test</value>
+      </value>
+      <value type="string" key="name">Broken tunnel</value>
+    </value>
+  </value>
+</data>

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SQL</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="bar">
+  <label class="conn"><span id="connDot" class="dot"></span><select id="connSel" aria-label="Connection"></select></label>
+  <button id="modeBadge" class="badge ro" title="Change in Settings (⌘,)">Read-only</button>
+  <span id="schemaInfo" class="muted small"></span>
+  <span class="grow"></span>
+  <button id="settingsBtn" class="btn icon" title="Settings (⌘,)" aria-label="Settings"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
+  <button id="fmtBtn" class="btn">Format <kbd>⇧⌘F</kbd></button>
+  <button id="runBtn" class="btn primary">▶ Run <kbd>⌘↩</kbd></button>
+</header>
+<main>
+  <aside>
+    <div class="seg" role="tablist"><button id="tabSchema" class="on" role="tab">Schema</button><button id="tabHist" role="tab">History</button><button id="tabSaved" role="tab">Saved</button></div>
+    <label class="search"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="search" placeholder="Search history  ⌘K" aria-label="Search"></label>
+    <ul id="list"></ul>
+  </aside>
+  <section class="work">
+    <div id="editor"></div>
+    <div id="params" hidden></div>
+    <div class="resbar">
+      <div id="resTabs" class="restabs"></div>
+      <span id="resInfo" class="muted small"></span>
+      <span class="grow"></span>
+      <button id="copyBtn" class="btn sm" title="⇧⌘C">Copy as table</button>
+      <button id="csvBtn" class="btn sm" title="⌘E">Export CSV</button>
+    </div>
+    <div id="results"><p class="empty">Run a query with ⌘↩. With part of the query selected, only that part runs.</p></div>
+  </section>
+</main>
+<footer class="status"><span id="statusLeft"></span><span class="grow"></span><span id="statusRight"></span></footer>
+<div id="modal" class="modal" hidden><div class="card" role="dialog" aria-modal="true"><div id="modalBody"></div></div></div>
+<div id="toast" class="toast" hidden></div>
+<script src="app.js"></script>
+</body>
+</html>
