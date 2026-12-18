@@ -1,6 +1,6 @@
 # SQL for Alfred 6
 
-Write and run SQL from an Alfred window: MySQL, MariaDB and SQLite, with syntax colouring, autocomplete, a schema tree, history and saved queries. Version 1.2.0.
+Write and run SQL from an Alfred window: MySQL, MariaDB and SQLite, with syntax colouring, autocomplete, a schema tree, history and saved queries. Version 1.2.1.
 
 **Download:** [SQL.alfredworkflow](https://github.com/Fa1nted/Alfred-SQL/raw/main/SQL.alfredworkflow), then double-click it to install in Alfred.
 

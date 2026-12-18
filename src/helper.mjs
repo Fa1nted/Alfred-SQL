@@ -13,7 +13,7 @@ import { homedir } from "node:os";
 import { fileURLToPath } from "node:url";
 import mysql from "mysql2/promise";
 
-const VERSION = "1.2.0";
+const VERSION = "1.2.1";
 const SELF = fileURLToPath(import.meta.url);
 const WEB = join(dirname(SELF), "..", "web");
 const HOME = homedir();

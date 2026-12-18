@@ -4,7 +4,7 @@ import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { buildSync } from "esbuild";
 
-const VERSION = "1.2.0";
+const VERSION = "1.2.1";
 const BUNDLE = "nl.deproductbuilder.alfredsql";
 const here = (p) => fileURLToPath(new URL(p, import.meta.url));
 const OUT = here("./dist/SQL/");
@@ -43,6 +43,15 @@ writeFileSync(join(OUT, "sql.alfredui/ui.json"), JSON.stringify(ui, null, 2));
 
 const shim = `#!/bin/zsh --no-rcs
 here=\${0:A:h}
+# A workflow installed from a downloaded file carries macOS's download tag, and macOS then
+# refuses to let Alfred start these scripts directly. Remove that tag from this folder's files.
+if zmodload -F zsh/attr b:zgetattr 2>/dev/null; then
+  zgetattr $0 com.apple.quarantine _q 2>/dev/null && for f in $here/*(N.); /usr/bin/xattr -d com.apple.quarantine $f 2>/dev/null
+elif /usr/bin/xattr -p com.apple.quarantine $0 >/dev/null 2>&1; then
+  for f in $here/*(N.); /usr/bin/xattr -d com.apple.quarantine $f 2>/dev/null
+fi
+# "pass <text>": run by Alfred just before a window opens. Does only the step above.
+[[ $1 == pass ]] && { print -rn -- "$2"; exit 0 }
 export NODE_NO_WARNINGS=1
 for n in /opt/homebrew/bin/node /usr/local/bin/node \${HOME}/.volta/bin/node \${HOME}/.local/share/fnm/aliases/default/bin/node /usr/bin/node; do
   [[ -x $n ]] && exec $n $here/helper.mjs "$@"
@@ -71,16 +80,18 @@ const plist = (v, ind = "") => {
 const link = (to) => [{ destinationuid: to, modifiers: 0, modifiersubtext: "", vitoclose: false }];
 const info = {
   bundleid: BUNDLE, category: "Productivity", createdby: "Fa1nted",
-  connections: { KW: link("UI"), HK: link("UI") },
+  // PASS clears macOS's download tag from bin/ (if any) before the window starts its scripts.
+  connections: { KW: link("PASS"), HK: link("PASS"), PASS: link("UI") },
   description: "Write and run SQL (MySQL, MariaDB, SQLite) in an Alfred window, with syntax colouring, history and saved queries.",
   disabled: false, name: "SQL",
   objects: [
     { config: { argumenttype: 1, keyword: "{var:kw_sql}", skipuniversalaction: true, subtext: "Open the SQL editor · add a saved query's name and a value to run it", text: "SQL", withspace: true }, type: "alfred.workflow.input.keyword", uid: "KW", version: 1 },
     { config: { action: 0, argument: 0, focusedappvariable: false, focusedappvariablename: "", hotkey: 0, hotmod: 0, hotstring: "", leftcursor: false, modsmode: 0, relatedAppsMode: 0 }, type: "alfred.workflow.trigger.hotkey", uid: "HK", version: 2 },
+    { config: { concurrently: true, escaping: 0, script: '/bin/zsh ./bin/sql pass "$1"', scriptargtype: 1, scriptfile: "", type: 11 }, type: "alfred.workflow.action.script", uid: "PASS", version: 2 },
     { config: { launchmode: 0, path: "sql.alfredui", stackview: false }, type: "alfred.workflow.userinterface.alfredui", uid: "UI", version: 1 },
   ],
   readme: "See README.md. Needs Node.js (brew install node); SQLite needs Node.js 22.13 or newer.",
-  uidata: { KW: { xpos: 30, ypos: 30 }, HK: { xpos: 30, ypos: 160 }, UI: { xpos: 260, ypos: 90 } },
+  uidata: { KW: { xpos: 30, ypos: 30 }, HK: { xpos: 30, ypos: 160 }, PASS: { xpos: 150, ypos: 90 }, UI: { xpos: 290, ypos: 90 } },
   userconfigurationconfig: [
     { type: "textfield", variable: "kw_sql", label: "Keyword", description: "Opens the SQL editor", config: { default: "sql", placeholder: "", required: false, trim: true } },
   ],

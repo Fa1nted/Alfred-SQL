@@ -1,6 +1,6 @@
 {
   "name": "alfred-sql",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "Write and run SQL (MySQL, MariaDB, SQLite) in an Alfred 6 window",
   "main": "index.js",
   "directories": {
